@@ -20,10 +20,10 @@ const rewire = {
 const artwork = `<svg class="report" viewBox="0 0 720 360" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M22 0H0V22" stroke="#739aff" stroke-width=".7" fill="none"/>
+      <path d="M22 0H0V22" stroke="var(--chart-grid, #739aff)" stroke-width=".7" fill="none"/>
     </pattern>
   </defs>
-  <path fill="#194bb8" d="M0 0h720v360H0z"/>
+  <path fill="var(--chart-sky, #194bb8)" d="M0 0h720v360H0z"/>
   <path fill="url(#grid)" d="M0 0h720v360H0z"/>
   <g transform="rotate(-9 390 175)">
     <path fill="#09265b" d="M245 40h420v310H245z"/>
@@ -37,13 +37,13 @@ const artwork = `<svg class="report" viewBox="0 0 720 360" aria-hidden="true" xm
     <circle cx="538" cy="157" r="43" fill="none" stroke="#1749c5" stroke-width="23" stroke-dasharray="166 275" transform="rotate(-90 538 157)"/>
     <path stroke="#93aeca" stroke-width="5" d="M242 259h169m-169 15h144m-144 15h99m116 -30h144m-144 15h108"/>
   </g>
-  <g class="wires" fill="none" stroke="#acfcff" stroke-width="3">
+  <g class="wires" fill="none" stroke="var(--chart-wire, #acfcff)" stroke-width="3">
     <path pathLength="1" d="M25 80H95Q112 80 112 97V144Q112 160 130 160H240"/>
     <path pathLength="1" d="M25 160H240"/>
     <path pathLength="1" d="M25 240H95Q112 240 112 223V176Q112 160 130 160H240"/>
     <path pathLength="1" d="M596 148H668Q684 148 684 164V260H720"/>
   </g>
-  <g fill="#acfcff"><circle cx="25" cy="80" r="6"/><circle cx="25" cy="160" r="6"/><circle cx="25" cy="240" r="6"/><circle cx="240" cy="160" r="7"/><circle cx="596" cy="148" r="7"/></g>
+  <g fill="var(--chart-wire, #acfcff)"><circle cx="25" cy="80" r="6"/><circle cx="25" cy="160" r="6"/><circle cx="25" cy="240" r="6"/><circle cx="240" cy="160" r="7"/><circle cx="596" cy="148" r="7"/></g>
 </svg>`;
 
 function visual(ai) {
