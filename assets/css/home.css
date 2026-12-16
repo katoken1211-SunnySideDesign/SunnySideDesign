@@ -140,3 +140,7 @@
   height: auto;
   transform: scale(1.12);
 }
+
+@media (max-width: 640px) {
+  .about-image.image-frame { width: 50%; justify-self: center }
+}

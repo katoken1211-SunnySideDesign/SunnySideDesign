@@ -1,6 +1,8 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
+import { services, buildRewire } from './services.mjs';
+
 const root = path.resolve(import.meta.dirname, "..");
 const baseUrl = "https://sunnyside-d.com";
 const sourceDir = path.join(root, "content/journal");
@@ -135,13 +137,15 @@ journalIndex = replaceBlock(journalIndex, "JOURNAL_LATEST", `<div class="journal
 await fs.writeFile(path.join(root, "journal/index.html"), journalIndex);
 
 let home = await fs.readFile(path.join(root, "index.html"), "utf8");
+home = replaceBlock(home, "SERVICES", services);
+await buildRewire(home);
 home = replaceBlock(home, "JOURNAL_HOME", `<div class="journal-grid">${published.slice(0, 3).map(card).join("")}</div>`);
 await fs.writeFile(path.join(root, "index.html"), home);
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${baseUrl}/</loc></url>\n  <url><loc>${baseUrl}/journal/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n${indexedCategories.map((category) => `  <url><loc>${baseUrl}/journal/category/${category.slug}/</loc><lastmod>${category.posts[0].updated || category.posts[0].date}</lastmod></url>`).join("\n")}\n${published.map((p) => `  <url><loc>${baseUrl}/journal/${p.slug}/</loc><lastmod>${p.updated || p.date}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 const sitemapWithPrivacy = sitemap.replace(
   `  <url><loc>${baseUrl}/</loc></url>\n`,
-  `  <url><loc>${baseUrl}/</loc></url>\n  <url><loc>${baseUrl}/web-design/</loc></url>\n  <url><loc>${baseUrl}/works/welfare-facility-website/</loc></url>\n  <url><loc>${baseUrl}/privacy/</loc></url>\n`,
+  `  <url><loc>${baseUrl}/</loc></url>\n  <url><loc>${baseUrl}/web-design/</loc></url>\n  <url><loc>${baseUrl}/rewire/</loc></url>\n  <url><loc>${baseUrl}/works/welfare-facility-website/</loc></url>\n  <url><loc>${baseUrl}/privacy/</loc></url>\n`,
 );
 await fs.writeFile(path.join(root, "sitemap.xml"), sitemapWithPrivacy);
 const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Sunny Side Journal</title><link>${baseUrl}/journal/</link><description>AIとデザイン、暮らしの実践ノート。</description><language>ja</language>${published.map((p) => `<item><title>${escapeXml(p.title)}</title><link>${baseUrl}/journal/${p.slug}/</link><guid>${baseUrl}/journal/${p.slug}/</guid><pubDate>${new Date(`${p.date}T00:00:00+09:00`).toUTCString()}</pubDate><description>${escapeXml(p.excerpt)}</description></item>`).join("")}</channel></rss>\n`;
