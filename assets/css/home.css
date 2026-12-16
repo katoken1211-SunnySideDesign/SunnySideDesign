@@ -8,15 +8,17 @@
 .site-logo img { display: block }
 .site-nav { gap: clamp(16px, 2.4vw, 36px) }
 .site-nav a { font: 600 13px Poppins, sans-serif; letter-spacing: .05em }
-.hero { background: #fffdf9; padding: clamp(68px, 7vw, 120px) 0 }
-.coast {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
+.hero {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  background: #fffdf9;
+  padding: 5vw 4vw;
 }
+.hero .container { width: min(41vw, 610px); margin: 0 }
+.coast { width: min(48vw, 720px); height: auto; display: block }
 .hero-content { position: relative }
 .studio {
   font: 600 12px Poppins, sans-serif;
@@ -24,7 +26,7 @@
   margin: 0;
 }
 .hero-content h1 {
-  font-size: min(6.5vw, 96px);
+  font-size: min(5vw, 74px);
   line-height: 1.04;
   letter-spacing: -.065em;
   margin: 28px 0;
@@ -78,13 +80,9 @@
   .works-head { flex-direction: column; align-items: flex-start; gap: 6px }
 }
 @media (max-width: 768px) {
-  .hero { padding: 46px 0 51vw }
-  .coast {
-    inset: auto 0 0 auto;
-    width: 145%;
-    height: 74vw;
-    mask-image: linear-gradient(transparent, black 40%);
-  }
+  .hero { flex-direction: column-reverse; gap: 32px; padding: 46px 0 0 }
+  .hero .container { width: calc(100% - 32px) }
+  .coast { width: 100% }
   .hero-content { padding-inline: 2vw }
   .hero-content h1 { font-size: 11vw; margin: 22px 0 }
   .studio { font-size: min(2.7vw, 13px) }
@@ -98,7 +96,6 @@
   .gallery-controls { top: 8px }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .coast { animation: dawn 1.6s ease-out }
   .hero-content > *, .in-view:is(.service-card, .flow-card, .work-card, .about-content) {
     animation: enter .65s cubic-bezier(.22,.7,.3,1) backwards;
   }
@@ -107,7 +104,6 @@
   .hero-text { animation-delay: .22s }
   .hero-actions { animation-delay: .28s }
 }
-@keyframes dawn { from { transform: scale(1.045); opacity: .55 } }
 @keyframes enter { from { transform: translateY(18px); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) {
   html, .works-grid { scroll-behavior: auto }
