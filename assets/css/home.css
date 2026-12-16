@@ -18,7 +18,14 @@
   padding: 5vw 4vw;
 }
 .hero .container { width: min(41vw, 610px); margin: 0 }
-.coast { width: min(48vw, 720px); height: auto; display: block }
+.coast {
+  width: min(48vw, 720px);
+  height: auto;
+  display: block;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 7 C23 -11 51 24 78 8 Q90 1 100 4 V100 H0 Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) center / 100% 100% no-repeat;
+  mask: var(--wave) center / 100% 100% no-repeat;
+}
 .hero-content { position: relative }
 .studio {
   font: 600 12px Poppins, sans-serif;
