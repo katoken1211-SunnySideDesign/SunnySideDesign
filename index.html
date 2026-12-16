@@ -28,7 +28,8 @@
   <link rel="stylesheet" href="assets/css/style.css?v=20260823-works">
   <link rel="stylesheet" href="assets/css/pages.css?v=20260823-3">
   <link rel="stylesheet" href="assets/css/journal.css?v=20260816">
-  <script defer src="assets/js/script.js?v=20260706"></script>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script defer src="assets/js/script.js?v=20261216"></script>
 </head>
 <body>
   <header class="site-header">
@@ -39,8 +40,8 @@
 
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#home">HOME</a>
-        <a href="#service">SERVICE</a>
         <a href="#works">WORKS</a>
+        <a href="#service">SERVICE</a>
         <a href="/journal/">JOURNAL</a>
         <a href="#about">ABOUT</a>
         <a href="#flow">FLOW</a>
@@ -66,23 +67,102 @@
   <main>
     <!-- ===== Hero ===== -->
     <section id="home" class="hero">
-      <div class="container hero-inner">
+      <img class="coast" src="assets/images/hero.png" alt="" fetchpriority="high">
+      <div class="container">
         <div class="hero-content">
-          <p class="hero-lead">デザインで、<br>あなたのビジネスに晴れやかな日を。</p>
-          <h1>Design for<br>your <span>sunnydays!</span></h1>
-          <p class="hero-text">
-            群馬を拠点に、Webサイト・ロゴ・名刺・チラシ・SNS・資料制作まで。<br>
-            個人事業主や小規模事業者の「伝えたい」に寄り添い、<br>
-            デザインとデジタルの力で、届く形へ整えます。
-          </p>
-          <div class="hero-actions"><a href="#contact" class="primary-btn">制作について相談する <span>→</span></a><a href="#works" class="outline-btn">制作実績を見る <span>→</span></a></div>
+          <p class="studio">Web &amp; Graphic Design &nbsp; / &nbsp; Gunma, Japan</p>
+          <h1>Design for<br>your <span>sunny days.</span></h1>
+          <p class="hero-lead">あなたのビジネスに、晴れやかな日を。</p>
+          <p class="hero-text">群馬を拠点に、小さなお店や企業の想いを<br>Webサイトやロゴ、印刷物に仕立てます。</p>
+          <div class="hero-actions">
+            <a href="#works" class="primary-btn">制作実績を見る <span aria-hidden="true">↓</span></a>
+            <a href="#contact">制作のご相談 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Works ===== -->
+    <section id="works" class="works">
+      <div class="container">
+        <div class="works-head">
+          <div>
+            <span class="section-script">Works</span>
+            <h2 class="section-title">制作実績</h2>
+          </div>
+          <p class="section-desc">完成した見た目だけでなく、課題や制作の考え方もご紹介します。</p>
         </div>
 
-        <div class="hero-visual">
-          <img src="assets/images/hero.png" alt="朝日と海辺のビジュアル">
-          <span class="sun-shape"></span>
-          <span class="blue-shape"></span>
-          <span class="dot-shape"></span>
+        <div class="gallery-controls" hidden>
+          <button type="button" aria-label="前の作品" disabled>←</button>
+          <button type="button" aria-label="次の作品">→</button>
+        </div>
+        <div class="works-grid" tabindex="0" role="region" aria-label="制作実績一覧">
+          <article class="work-card work-card--project">
+            <a class="work-image" href="/works/welfare-facility-website/" aria-label="群馬県内の介護施設 Webサイト制作の詳細を見る">
+              <img src="assets/images/works/genkinosato-mockup.png" alt="群馬県内の介護施設Webサイト制作実績" width="1536" height="1024" loading="lazy">
+            </a>
+            <div class="work-card-body">
+              <span class="work-category">Web Design</span>
+              <h3>群馬県内の介護施設<br class="work-title-break">Webサイト制作</h3>
+              <p># 介護施設　# Web制作</p>
+              <a class="work-detail-link" href="/works/welfare-facility-website/">制作の裏側を見る <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="work-card">
+            <button class="work-image" type="button" aria-label="店舗掲載ポスター制作実績を拡大表示">
+              <img src="assets/images/work-01.png" alt="店舗掲載ポスター制作実績">
+            </button>
+            <div class="work-card-body">
+              <h3>店舗掲載ポスター制作</h3>
+              <p># 飲食店</p>
+            </div>
+          </article>
+          <article class="work-card">
+            <button class="work-image" type="button" aria-label="広告ポスターデザイン制作実績を拡大表示">
+              <img src="assets/images/work-02.png" alt="広告ポスターデザイン制作実績">
+            </button>
+            <div class="work-card-body">
+              <h3>広告ポスターデザイン</h3>
+              <p># カフェ</p>
+            </div>
+          </article>
+          <article class="work-card">
+            <button class="work-image" type="button" aria-label="メニューデザイン制作実績を拡大表示">
+              <img src="assets/images/work-04.png" alt="メニューデザイン制作実績">
+            </button>
+            <div class="work-card-body">
+              <h3>メニューデザイン</h3>
+              <p># カフェ</p>
+            </div>
+          </article>
+          <article class="work-card">
+            <button class="work-image" type="button" aria-label="グッズ制作実績を拡大表示">
+              <img src="assets/images/work-05.png" alt="グッズ制作実績">
+            </button>
+            <div class="work-card-body">
+              <h3>グッズ制作</h3>
+              <p># 個人事業主</p>
+            </div>
+          </article>
+          <article class="work-card">
+            <button class="work-image" type="button" aria-label="ブランディングデザイン制作実績を拡大表示">
+              <img src="assets/images/work-06.png" alt="ブランディングデザイン制作実績">
+            </button>
+            <div class="work-card-body">
+              <h3>SNS投稿デザイン</h3>
+              <p># ブランディング</p>
+            </div>
+          </article>
+          <article class="work-card">
+            <button class="work-image" type="button" aria-label="パッケージデザイン制作実績を拡大表示">
+              <img src="assets/images/work-07.png" alt="パッケージデザイン制作実績">
+            </button>
+            <div class="work-card-body">
+              <h3>名刺制作</h3>
+              <p># プロダクト</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -171,87 +251,6 @@
           </span>
           <span class="sunnylife-action">サイトを見る <span aria-hidden="true">↗</span></span>
         </a>
-      </div>
-    </section>
-
-    <!-- ===== Works ===== -->
-    <section id="works" class="works">
-      <div class="container">
-        <div class="works-head">
-          <div>
-            <span class="section-script">Works</span>
-            <h2 class="section-title">制作実績</h2>
-          </div>
-          <p class="section-desc">完成した見た目だけでなく、課題や制作の考え方もご紹介します。</p>
-        </div>
-
-        <div class="works-grid">
-          <article class="work-card work-card--project">
-            <a class="work-image" href="/works/welfare-facility-website/" aria-label="群馬県内の介護施設 Webサイト制作の詳細を見る">
-              <img src="assets/images/works/genkinosato-mockup.png" alt="群馬県内の介護施設Webサイト制作実績" width="1536" height="1024" loading="lazy">
-            </a>
-            <div class="work-card-body">
-              <span class="work-category">Web Design</span>
-              <h3>群馬県内の介護施設<br class="work-title-break">Webサイト制作</h3>
-              <p># 介護施設　# Web制作</p>
-              <a class="work-detail-link" href="/works/welfare-facility-website/">制作の裏側を見る <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="work-card">
-            <button class="work-image" type="button" aria-label="店舗掲載ポスター制作実績を拡大表示">
-              <img src="assets/images/work-01.png" alt="店舗掲載ポスター制作実績">
-            </button>
-            <div class="work-card-body">
-              <h3>店舗掲載ポスター制作</h3>
-              <p># 飲食店</p>
-            </div>
-          </article>
-          <article class="work-card">
-            <button class="work-image" type="button" aria-label="広告ポスターデザイン制作実績を拡大表示">
-              <img src="assets/images/work-02.png" alt="広告ポスターデザイン制作実績">
-            </button>
-            <div class="work-card-body">
-              <h3>広告ポスターデザイン</h3>
-              <p># カフェ</p>
-            </div>
-          </article>
-          <article class="work-card">
-            <button class="work-image" type="button" aria-label="メニューデザイン制作実績を拡大表示">
-              <img src="assets/images/work-04.png" alt="メニューデザイン制作実績">
-            </button>
-            <div class="work-card-body">
-              <h3>メニューデザイン</h3>
-              <p># カフェ</p>
-            </div>
-          </article>
-          <article class="work-card">
-            <button class="work-image" type="button" aria-label="グッズ制作実績を拡大表示">
-              <img src="assets/images/work-05.png" alt="グッズ制作実績">
-            </button>
-            <div class="work-card-body">
-              <h3>グッズ制作</h3>
-              <p># 個人事業主</p>
-            </div>
-          </article>
-          <article class="work-card">
-            <button class="work-image" type="button" aria-label="ブランディングデザイン制作実績を拡大表示">
-              <img src="assets/images/work-06.png" alt="ブランディングデザイン制作実績">
-            </button>
-            <div class="work-card-body">
-              <h3>SNS投稿デザイン</h3>
-              <p># ブランディング</p>
-            </div>
-          </article>
-          <article class="work-card">
-            <button class="work-image" type="button" aria-label="パッケージデザイン制作実績を拡大表示">
-              <img src="assets/images/work-07.png" alt="パッケージデザイン制作実績">
-            </button>
-            <div class="work-card-body">
-              <h3>名刺制作</h3>
-              <p># プロダクト</p>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -371,8 +370,8 @@
       </div>
       <nav class="footer-nav">
         <a href="#home">HOME</a>
-        <a href="#service">SERVICE</a>
         <a href="#works">WORKS</a>
+        <a href="#service">SERVICE</a>
         <a href="/journal/">JOURNAL</a>
         <a href="#about">ABOUT</a>
         <a href="#flow">FLOW</a>

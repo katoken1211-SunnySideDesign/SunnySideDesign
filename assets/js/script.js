@@ -46,7 +46,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
         e.preventDefault();
         const headerHeight = headerEl ? headerEl.offsetHeight : 0;
         const top = el.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: 'auto' });
 
         // Close mobile menu if open
         if (siteNav && siteNav.classList.contains('open')) {
@@ -96,7 +96,7 @@ window.addEventListener('scroll', () => {
 // ===== Work Image Lightbox =====
 const imageModal = document.querySelector('#image-modal');
 const imageModalImg = imageModal?.querySelector('img');
-const workImageButtons = document.querySelectorAll('.work-image');
+const workImageButtons = document.querySelectorAll('button.work-image');
 
 const openImageModal = (button) => {
   const img = button.querySelector('img');
@@ -130,3 +130,28 @@ document.addEventListener('keydown', (event) => {
     closeImageModal();
   }
 });
+
+// Step between project edges, including cards with different widths.
+const controls = document.querySelector('.gallery-controls');
+const gallery = document.querySelector('.works-grid');
+if (controls && gallery) {
+  const [previous, next] = controls.querySelectorAll('button');
+  const updateControls = () => {
+    const end = gallery.scrollWidth - gallery.clientWidth;
+    controls.hidden = end <= 1;
+    previous.disabled = gallery.scrollLeft <= 1;
+    next.disabled = gallery.scrollLeft >= end - 1;
+  };
+  const move = direction => {
+    const cards = Array.from(gallery.children);
+    const offsets = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+    if (direction < 0) offsets.reverse();
+    const target = offsets.find(x => direction * (x - gallery.scrollLeft) > 1);
+    gallery.scrollTo({ left: target ?? (direction > 0 ? gallery.scrollWidth : 0) });
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  gallery.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
+}
