@@ -122,5 +122,21 @@
   .footer-nav { order: 1; flex-basis: 100%; flex-wrap: wrap }
 }
 
-.about-image.image-frame { min-height: 0; align-self: start; width: 100% }
-.about-image img { min-height: 0; height: auto }
+.about-image.image-frame {
+  min-height: 0;
+  align-self: start;
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+  background: none;
+  box-shadow: none;
+  --portrait-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H100 V94 C74 79 42 111 0 93 Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--portrait-wave) center / 100% 100% no-repeat;
+  mask: var(--portrait-wave) center / 100% 100% no-repeat;
+}
+
+/* Keep the PNG's baked-in border outside the frame. */
+.about-image img {
+  min-height: 0;
+  height: auto;
+  transform: scale(1.12);
+}
