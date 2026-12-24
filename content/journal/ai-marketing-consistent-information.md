@@ -1,7 +1,7 @@
 ---
 title: "AIで発信を増やす前に、WebとSNSの情報をそろえる"
-date: "2026-12-24"
-updated: "2026-12-24"
+date: "2026-12-25"
+updated: "2026-12-25"
 category: "AI活用"
 excerpt: "店主からのチャットをもとに、営業時間の変更をInstagram、店頭の貼り紙、Webサイトで案内した経験から、AIで原稿を作るときに情報をそろえる方法を考えます。"
 author: "katoken"
