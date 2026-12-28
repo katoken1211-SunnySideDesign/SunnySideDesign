@@ -1,3 +1,4 @@
+import {teaser} from './intake.mjs'
 // Static fragments shared by the homepage and /rewire/. Run node scripts/build-journal.mjs.
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -65,7 +66,7 @@ function column(data, number) {
       ${data.copy.map(text => `<p>${text}</p>`).join('')}
     </div>
     <ul data-reveal>${data.items.map((name,i)=>`<li style="--i:${i}">${name}</li>`).join('')}</ul>
-    <div class="svc-actions">${data.links.map(link).join('')}</div>
+    <div class="svc-actions">${data.links.map(link).join('')}${teaser(data.name)}</div>
   </article>`;
 }
 
@@ -84,6 +85,6 @@ export async function buildRewire(home) {
     .replace(/href="#(home|about|works|service)"/g,'href="/#$1"')
     .replace(/href="https:\/\/form\.run\/[^"]+"/g, 'href="'+contact+'"');
   const page = template.replace('<!--header-->',shared('header')).replace('<!--footer-->',shared('footer'))
-    .replace('<!--visual-->',visual(true)).replace('<!--contact-->',link([contact,'REWIREについて問い合わせる']));
+    .replace('<!--visual-->',visual(true)).replace('<!--contact-->',teaser('REWIRE')+link([contact,'REWIREについて問い合わせる']));
   await writeFile(new URL('../rewire/index.html',import.meta.url),page);
 }
