@@ -18,3 +18,16 @@ test('不正組み合わせ・別途見積もり・改定',()=>{
  assert.throws(()=>quote({...repeat,side:'single'}))
  services[0].visible=true
 })
+
+test('税抜マスターから税込総額を一度だけ計算',()=>{
+ const expected=[11000,16500,17600,23100,24200,25300,27500,31900,6600,45100,28600,28050]
+ cases.forEach(([side,count,net,...extras],i)=>{
+  const q=quote({side,count:String(count),extras})
+  assert.equal(q.total,net)
+  assert.equal(q.taxAmount,expected[i]-net)
+  assert.equal(q.grossTotal,expected[i])
+  assert.match(q.text,/税込/)
+  assert(q.rows.at(-1)[1].includes(expected[i].toLocaleString('ja-JP')))
+ })
+ assert.equal(quote({side:'repeat',count:'other'}).grossTotal,null)
+})

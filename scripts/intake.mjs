@@ -30,7 +30,7 @@ const rates=cat=>list(cat).map(s=>row(s.name,rate(s),s.description)).join('')
 const cards=['single','double'].filter(id=>published().some(s=>s.id===id))
 const price=(side,count)=>yen(quote({side,count}).total)
 const title=(en,ja)=>`<b class="eyebrow">${en}</b><h2>${ja}</h2>`
-const pricing=`<p>${tax}。ご希望の内容に合わせて正式なお見積もりをご用意します。</p>
+const pricing=`<p>表示価格はすべて${tax}です。ご希望の内容に合わせて正式なお見積もりをご用意します。</p>
 <nav class="links"><a href="#design">DESIGN ↓</a><a href="#estimate">名刺の概算見積もり ↓</a><a href="#rewire">REWIRE ↓</a><a href="#faq">FAQ ↓</a></nav>
 <section id="design">${title('01 / DESIGN','デザイン制作')}<p>基本料金はデザイン制作費です。名刺以外の印刷・配送費は仕様に応じて個別にお見積もりします。</p>${rates('DESIGN')}</section>
 <section class="cream">${title('BUSINESS CARDS','紙の質感まで、デザインする。')}

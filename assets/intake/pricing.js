@@ -1,5 +1,9 @@
-export const tax='税区分確認中'
-export const revision='2026-12-26'
+// Prices in the master and quote.total are always before tax.
+export const taxPercent=10
+export const tax='税込・消費税'+taxPercent+'%'
+const taxAmount=net=>Math.floor(net*taxPercent/100)
+export const gross=net=>net+taxAmount(net)
+export const revision='2026-12-29'
 export const packages={100:6000,200:7000,300:8000,500:10000,1000:14000}
 export const included=['初回デザイン提案','デザイン修正2回まで','QRコード作成']
 export const paper='高級紙の選定、カラー印刷、データ調整・入稿代行、当方への配送、仕上がり検品、資材・梱包、通常配送料込み'
@@ -23,7 +27,8 @@ export const services=[
  ({id,name,price,description,unit,category,visible,minimum,order,revision,tax,
  includes:category==='DESIGN'?included:[description],custom: ['single','double'].includes(id)?custom:price===null?'内容に応じて個別見積もり':'仕様変更'}))
 export const published=()=>services.filter(x=>x.visible).sort((a,b)=>a.order-b.order)
-export const yen=n=>n.toLocaleString('ja-JP')+'円'
+const money=n=>n.toLocaleString('ja-JP')+'円'
+export const yen=net=>money(gross(net))
 export const rate=x=>x.price===null?'個別見積もり':yen(x.price)+(x.minimum?'〜':'')+(x.unit==='式'?'':'／'+x.unit)
 export const options={
  logo:{name:'ロゴデザイン',get price(){return published().find(x=>x.id==='logo')?.price??null}},
@@ -55,6 +60,7 @@ export function quote({side,count,extras=[],people=1}){
   return o.name+(k==='swap'?' × '+people+'名':'')
  })
  const total=base+(print??0)+add
- const rows=[['名刺制作',sides[side]+' ・ '+countLabel(count)],['基本デザイン',yen(base)],['印刷・検品・梱包・配送',print===null?'別途見積もり':yen(print)],['追加オプション',items.join('、')||'なし'],['追加料金',yen(add)+(pending.length?'（算出分）':'')],['別途見積もり',pending.join('、')||'なし'],[pending.length?'概算小計（別途分を除く）':'概算合計',pending.length&&!total?'要相談':yen(total)+'〜']]
- return {rows,total,pending,text:rows.map(r=>r.join('　')).join('\n')+'\n'+tax}
+ const unknown=pending.length>0&&!total
+ const rows=[['名刺制作',sides[side]+' ・ '+countLabel(count)],['基本デザイン（税込）',yen(base)],['印刷・検品・梱包・配送（税込）',print===null?'別途見積もり':yen(print)],['追加オプション',items.join('、')||'なし'],['追加料金（税込）',yen(add)+(pending.length?'（算出分）':'')],['別途見積もり',pending.join('、')||'なし'],...unknown?[]:[['税抜小計',money(total)],['消費税（'+taxPercent+'%）',money(taxAmount(total))]],[pending.length?'概算小計（税込・別途分を除く）':'概算合計（税込）',unknown?'要相談':yen(total)+'〜']]
+ return {rows,total,taxAmount:taxAmount(total),grossTotal:unknown?null:gross(total),pending,text:rows.map(r=>r.join('　')).join('\n')+'\n'+tax}
 }
