@@ -1634,3 +1634,8 @@ body.modal-open {
 
   .cta-btn { font-size: 14px; }
 }
+
+.site-header .site-nav { gap:clamp(8px,1.45vw,24px); flex-wrap:wrap }
+.site-footer .footer-nav { flex-wrap:wrap }
+#flow .flow-grid { grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr)) }
+@media(min-width:769px) and (max-width:1100px){.site-header .site-nav a{font-size:11px}}
